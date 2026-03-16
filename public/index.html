@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Voice Broadcast</title>
+</head>
+
+<body>
+
+<h2>Voice Broadcast System</h2>
+
+<input id="text" placeholder="Type message">
+
+<button onclick="send()">Send</button>
+
+<script>
+
+let ws = new WebSocket("ws://" + location.host + "/ws")
+
+ws.onmessage = function(event){
+
+    let text = event.data
+
+    let audio = new Audio("/speak?text=" + encodeURIComponent(text))
+    audio.play()
+
+}
+
+function send(){
+
+    let text = document.getElementById("text").value
+
+    ws.send(text)
+
+}
+
+</script>
+
+</body>
+
+</html>
